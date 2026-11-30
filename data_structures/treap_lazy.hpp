@@ -120,6 +120,17 @@ struct TreapNode {
         return l;
     }
 
+    friend void unroll(TreapNode* t, vector<TreapNode*>& nodes) {
+        if(!t) {
+            return;
+        }
+
+        t->push();
+        unroll(t->left, nodes);
+        nodes.push_back(t);
+        unroll(t->right, nodes);
+    }
+
     friend void insert_in(TreapNode*& t, TreapNode* it) {
         if(!t) {
             t = it;
